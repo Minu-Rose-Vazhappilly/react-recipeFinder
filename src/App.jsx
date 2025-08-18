@@ -7,6 +7,8 @@ import Footer from './Components/Footer'
 import LandingPage from './Pages/LandingPage'
 import { Routes,Route } from 'react-router-dom';
 import RecipePage from './Pages/RecipePage'
+import Bookmarks from './Pages/Bookmarks'
+
 
 function App() {
   
@@ -17,6 +19,7 @@ function App() {
      <Routes>
       <Route path='/' element={<LandingPage/>}></Route>
        <Route path="/recipe/:idMeal" element={<RecipePage />} />
+       <Route path="/bookmarks" element={<Bookmarks/>} />
      </Routes>
      <Footer/>
       

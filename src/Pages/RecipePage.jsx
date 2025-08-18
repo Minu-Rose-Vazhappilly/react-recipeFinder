@@ -5,9 +5,13 @@ import { useParams } from 'react-router-dom';
 import { AiFillLike } from "react-icons/ai";
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
+import Bookmarks from './Bookmarks';
+import { Link } from 'react-router-dom';
+import LandingPage from './LandingPage';
 
 
 function RecipePage() {
+  const [bookmarked, setBookmarked] = useState(false);
   const { idMeal } = useParams();
   const [recipe, setRecipe] = useState(null);
     const [liked, setLiked] = useState(false);
@@ -32,19 +36,39 @@ function RecipePage() {
     return <h2 className="text-center mt-5">Loading recipe...</h2>; // ✅ avoids null crash
   }
 
+  const handleBookmark = () => {
+    // Get existing bookmarks (or empty array if none)
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    // Check if recipe already bookmarked
+    const exists = bookmarks.find((item) => item.idMeal === recipe.idMeal);
+
+    if (!exists) {
+      // Add new recipe
+      bookmarks.push(recipe);
+      localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+      setBookmarked(true);
+    } else {
+      alert("Already bookmarked!");
+    }
+  };
+
+
   return (
     <>
                 <Header category={recipe.strCategory} />  
                 <div className="p-4" style={{  }}>
                   
-                    <h1>{recipe.strMeal}</h1>
+                    <h1>{recipe.strMeal} <Link to='/bookmarks'><button className='ms-3 btn btn-primary'>View Bookmarks</button></Link><Link to='/'><button className="ms-3 mt-1 mt-md-0 btn btn-primary">Go to home Page</button></Link></h1>
                     <hr />
                     <p>Source:<a href={recipe.strYoutube}>{recipe.strYoutube}</a></p><br />
                     <p className='fs-3'><button onClick = {()=>{setCount(count+1); setLiked(true);}} disabled={liked} style={{
       background: "none",
       border: "none",
       cursor: liked ? "not-allowed" : "pointer"
-    }} ><AiFillLike color={liked ? "blue" : "black"} /></button>{count}<i className="ms-2 fa-solid fa-bookmark"></i></p>
+    }} ><AiFillLike color={liked ? "blue" : "black"} /></button>{count}<button onClick={handleBookmark}>
+        <i className={`fa-solid fa-bookmark ${bookmarked ? "text-warning" : ""}`}></i>
+      </button></p>
                     <hr />
                     <div className='container-fluid'>
                         <div className='row'>

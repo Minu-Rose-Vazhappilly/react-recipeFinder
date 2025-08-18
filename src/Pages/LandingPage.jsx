@@ -5,6 +5,9 @@ import useFetch from '../useFetch';
 import { Link } from 'react-router-dom';
 import Header from '../Components/Header';
 import { useNavigate } from "react-router-dom";
+import Imgchef from "../assets/bg-removed-chef1.png";
+import Bookmarks from './Bookmarks';
+
 
 
 function LandingPage() {
@@ -30,9 +33,10 @@ function LandingPage() {
         <>
             <Header />
             <div style={{ overflowX: "hidden" }} >
-                <div className='mt-3 mb-1 p-4' style={{ fontFamily: "Dancing Script", fontSize: "40px", fontWeight: "bold" }}>Find the Perfect Recipe for Every Craving.</div>
+                <div className='mt-3 mb-1 p-4' style={{ fontFamily: "Dancing Script", fontSize: "40px", fontWeight: "bold" }}>Find the Perfect Recipe for Every Craving. <Link to='/bookmarks'><button className='ms-3 btn btn-primary'>View Bookmarks</button></Link></div>
+                
                 <div className='d-flex justify-content-center align-items-center' style={{ height: "50px", position: "relative", display: "inline-block" }}>
-                    <input type="text" className='form-control w-75  border rounded-pill pe-5 mt-3' placeholder='Search by category or ingredients' value={category} onChange={(event) => setCategory(event.target.value)} style={{ height: "50px" }} />
+                    <input type="text" className='form-control w-75  border rounded-pill pe-5 mt-3' placeholder='Search by category' value={category} onChange={(event) => setCategory(event.target.value)} style={{ height: "50px" }} />
                     <button onClick={() => setRecipe(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`)} className='mt-2 btn btn-primary' style={{ height: "40px", width: "40px", borderRadius: "50%", position: "absolute", right: "calc(13% + 5px)", top: "50%", transform: "translateY(-50%)" }}> <FaSearch /></button>
                 </div>
                 <div className='d-flex justify-content-center align-items-center mt-4'>
@@ -74,12 +78,14 @@ function LandingPage() {
                             </div>
 
                             {/* Recipe Cards */}
-                            <div className="col-md-8 col-12">
-                                <div className="row">
+                            <div className="col-md-8 col-12" style={{ position: "relative" }}>
+                               
+                                <div className="row d-flex justify-content-center" style={{ position: "relative", zIndex: 1 }}>
+                                     <img src={Imgchef} alt="Chef" className='mt-md-2' style={{ width: "500px", height: "auto",zIndex: 0,position: "absolute" }} />
                                     {recipedata?.meals?.length > 0 &&
                                         recipedata.meals.map((item) => (
                                             <div className="col-lg-6 col-sm-6 mb-4" key={item.idMeal}>
-                                                <div className="card h-100">
+                                                <div className="card h-100 border border-primary border-5">
                                                     <img
                                                         src={item.strMealThumb}
                                                         className="card-img-top"
